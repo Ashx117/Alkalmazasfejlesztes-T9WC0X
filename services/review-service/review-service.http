@@ -1,0 +1,33 @@
+@base = http://localhost:5002
+@movieId = REPLACE_WITH_MOVIE_OBJECT_ID
+
+### List reviews for movie
+GET {{base}}/reviews?movieId={{movieId}}
+
+### Create review
+POST {{base}}/reviews
+Content-Type: application/json
+
+{
+  "movieId": "{{movieId}}",
+  "rating": 5,
+  "author": "Ada",
+  "comment": "Brilliant film."
+}
+
+### Get review by id
+@reviewId = REPLACE_WITH_REVIEW_OBJECT_ID
+GET {{base}}/reviews/{{reviewId}}
+
+### Update review
+PUT {{base}}/reviews/{{reviewId}}
+Content-Type: application/json
+
+{
+  "rating": 4,
+  "author": "Ada",
+  "comment": "Still great on second watch."
+}
+
+### Delete review
+DELETE {{base}}/reviews/{{reviewId}}

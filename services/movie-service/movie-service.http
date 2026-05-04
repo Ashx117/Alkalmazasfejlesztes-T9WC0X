@@ -1,0 +1,40 @@
+@base = http://localhost:5001
+
+### List movies (pagination)
+GET {{base}}/movies?page=1&pageSize=10
+
+### Search movies
+GET {{base}}/movies?page=1&pageSize=5&q=inception
+
+### Create movie
+POST {{base}}/movies
+Content-Type: application/json
+
+{
+  "title": "Inception",
+  "year": 2010,
+  "genre": "Sci-Fi",
+  "director": "Christopher Nolan",
+  "description": "A thief who steals corporate secrets through dream-sharing technology.",
+  "posterUrl": "https://example.com/inception.jpg"
+}
+
+### Get movie by id (replace MOVIE_ID)
+@movieId = REPLACE_WITH_OBJECT_ID
+GET {{base}}/movies/{{movieId}}
+
+### Update movie
+PUT {{base}}/movies/{{movieId}}
+Content-Type: application/json
+
+{
+  "title": "Inception (Director's Cut)",
+  "year": 2010,
+  "genre": "Sci-Fi",
+  "director": "Christopher Nolan",
+  "description": "Updated description.",
+  "posterUrl": null
+}
+
+### Delete movie
+DELETE {{base}}/movies/{{movieId}}

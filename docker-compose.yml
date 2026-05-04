@@ -1,0 +1,53 @@
+services:
+  mongo:
+    image: mongo:8
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  movie-service:
+    build:
+      context: ./services/movie-service
+    ports:
+      - "5001:8080"
+    environment:
+      MongoDb__ConnectionString: mongodb://mongo:27017
+      MongoDb__DatabaseName: movie_catalog_movies
+    depends_on:
+      - mongo
+
+  review-service:
+    build:
+      context: ./services/review-service
+    ports:
+      - "5002:8080"
+    environment:
+      MongoDb__ConnectionString: mongodb://mongo:27017
+      MongoDb__DatabaseName: movie_catalog_reviews
+    depends_on:
+      - mongo
+
+  mcp-server:
+    build:
+      context: ./services/mcp-server
+    ports:
+      - "5003:8080"
+    environment:
+      MovieService__BaseUrl: http://movie-service:8080
+      ReviewService__BaseUrl: http://review-service:8080
+    depends_on:
+      - movie-service
+      - review-service
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - movie-service
+      - review-service
+
+volumes:
+  mongo_data:

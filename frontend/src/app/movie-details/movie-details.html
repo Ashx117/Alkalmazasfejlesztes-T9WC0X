@@ -1,0 +1,59 @@
+<a routerLink="/movies" class="back">← Vissza a listához</a>
+
+@if (loading()) {
+  <p class="muted">Betöltés…</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else if (movie(); as m) {
+  <article class="detail">
+    <header>
+      <h1>{{ m.title }}</h1>
+      <p class="meta">{{ m.year }} · {{ m.genre }} · {{ m.director }}</p>
+    </header>
+    @if (m.posterUrl) {
+      <img [src]="m.posterUrl" [alt]="m.title + ' poszter'" class="poster" />
+    }
+    <p class="description">{{ m.description }}</p>
+  </article>
+
+  <section class="reviews">
+    <h2>Értékelések</h2>
+
+    <form class="review-form" (ngSubmit)="submitReview()">
+      <h3>Új értékelés</h3>
+      @if (submitError()) {
+        <p class="error">{{ submitError() }}</p>
+      }
+      <label>
+        Név
+        <input name="author" [(ngModel)]="author" required />
+      </label>
+      <label>
+        Értékelés (1–5)
+        <input name="rating" type="number" min="1" max="5" [(ngModel)]="rating" />
+      </label>
+      <label>
+        Megjegyzés
+        <textarea name="comment" rows="3" [(ngModel)]="comment"></textarea>
+      </label>
+      <button type="submit" [disabled]="submitting()">{{ submitting() ? 'Küldés…' : 'Küldés' }}</button>
+    </form>
+
+    @if (reviews().length === 0) {
+      <p class="muted">Még nincs értékelés ehhez a filmhez.</p>
+    } @else {
+      <ul>
+        @for (r of reviews(); track r.id) {
+          <li>
+            <div class="review-head">
+              <strong>{{ r.author }}</strong>
+              <span class="stars">{{ r.rating }}/5</span>
+              <time [attr.datetime]="r.createdAt">{{ r.createdAt | date: 'medium' }}</time>
+            </div>
+            <p>{{ r.comment }}</p>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+}

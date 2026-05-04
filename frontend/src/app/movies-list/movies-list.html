@@ -1,0 +1,41 @@
+<section class="panel">
+  <h1>Filmek</h1>
+
+  <div class="toolbar">
+    <input
+      type="search"
+      [(ngModel)]="searchQuery"
+      (keyup.enter)="applySearch()"
+      placeholder="Keresés cím szerint…"
+      aria-label="Keresés cím szerint"
+    />
+    <button type="button" (click)="applySearch()">Keresés</button>
+  </div>
+
+  @if (loading()) {
+    <p class="muted">Betöltés…</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (movies().length === 0) {
+    <p class="muted">Nincs találat. Adj hozzá filmeket a movie-service API-n keresztül, majd frissíts.</p>
+  } @else {
+    <ul class="movie-grid">
+      @for (m of movies(); track m.id) {
+        <li>
+          <a [routerLink]="['/movies', m.id]">
+            <span class="title">{{ m.title }}</span>
+            <span class="meta">{{ m.year }} · {{ m.genre }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+
+    <nav class="pager" aria-label="Lapozás">
+      <button type="button" (click)="prevPage()" [disabled]="page() <= 1">Előző</button>
+      <span>
+        {{ page() }} / {{ totalPages() || 1 }} · összesen {{ totalCount() }}
+      </span>
+      <button type="button" (click)="nextPage()" [disabled]="page() >= totalPages()">Következő</button>
+    </nav>
+  }
+</section>
